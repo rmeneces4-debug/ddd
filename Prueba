@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín de la Tortuguita 🐢</title>
+  <style>
+    .emoji { font-size: 2em; }
+    .result.fade { animation: fadeIn 1s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    button { margin: 10px 5px; padding: 8px 16px; font-size: 1em; }
+  </style>
+</head>
+<body>
+  <div id="main">
+    <div id="question">
+      ¿Quieres ser mi San Valentín, pajarito? 💌🐢<div class="emoji">💕</div>
+    </div>
+    <button onclick="answer(true)">Sí</button>
+    <button onclick="answer(false)">No</button>
+  </div>
+  <script>
+    const messages = [
+      {
+        text: "¿Segura que no? La tortuguita ha preparado una serenata para ti... ¿Ahora sí quieres ser mi San Valentín, pajarito? 🎶🐢",
+        emoji: "🎵🐦"
+      },
+      {
+        text: "¿Ni con chocolates? La tortuguita trae unos dulces para pajarito... ¿Sí ahora? 🍫🐢",
+        emoji: "🍫💕"
+      },
+      {
+        text: "¿Y si te prometo abrazos infinitos? La tortuguita da abrazos lentos pero muy tiernos... ¿Sí quieres ser mi San Valentín? 🤗🐦",
+        emoji: "🤗💖"
+      },
+      {
+        text: "¡Último intento! Si te regalo una flor, ¿serías mi San Valentín, pajarito? 🌸🐢",
+        emoji: "🌸😍"
+      }
+    ];
+    let attempt = 0;
+
+    function answer(yes) {
+      const main = document.getElementById('main');
+      const questionDiv = document.getElementById('question');
+
+      if (yes) {
+        main.innerHTML = `
+          <div class="result fade">
+            A pesar de la distancia y que próximamente es San Valentín y el primero en nuestra relación, a pesar de no poder besarla y abrazarla, usted vive constantemente en mi corazón, mente y cuerpo. Te amo demasiado, pajarito, gracias por aceptar ser mi San Valentín este año y espero que todos los próximos años más me sigas aceptando. 💕<br>
+            <span class="emoji">✨🥰✨</span>
+          </div>
+        `;
+      } else {
+        if (attempt < messages.length) {
+          questionDiv.innerHTML = messages[attempt].text + `<div class="emoji">${messages[attempt].emoji}</div>`;
+          attempt++;
+        } else {
+          questionDiv.innerHTML = `La tortuguita nunca se rinde... ¿Quieres ser mi San Valentín, pajarito, por favor? 🥺🐢<div class="emoji">🙏💕</div>`;
+          attempt = 0;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
